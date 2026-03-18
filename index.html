@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastFood Express | Premium Delivery</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #ff3b30;
+            --accent: #ffd166;
+            --bg: #0f1720;
+            --card: #1a232e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg); color: white; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* Header */
+        header {
+            position: sticky; top: 0; background: rgba(15, 23, 32, 0.9);
+            backdrop-filter: blur(10px); z-index: 1000; padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-links { display: flex; list-style: none; gap: 25px; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero Section */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+        }
+
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+        .hero p { color: #ccc; font-size: 1.2rem; margin-bottom: 30px; max-width: 600px; margin-inline: auto; }
+
+        /* Buttons */
+        .btn { padding: 12px 35px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; cursor: pointer; border: none; }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 5px 15px rgba(255, 59, 48, 0.4); }
+        .btn-primary:hover { transform: scale(1.05); filter: brightness(1.2); }
+
+        /* Menu Section */
+        .menu-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; padding: 60px 5%;
+        }
+
+        .food-card {
+            background: var(--card); border-radius: 20px; overflow: hidden;
+            transition: 0.3s; position: relative; border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .food-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .food-img { height: 200px; width: 100%; object-fit: cover; }
+        .food-info { padding: 20px; }
+        .price { color: var(--accent); font-weight: 800; font-size: 1.3rem; float: right; }
+
+        /* Image Collage Section (Using your uploaded image) */
+        .collage-section { padding: 40px 5%; text-align: center; }
+        .collage-container {
+            width: 100%; max-width: 1000px; margin: 0 auto;
+            border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .collage-container img { width: 100%; display: block; }
+
+        /* Delivery Rider Animation */
+        .delivery-bar {
+            background: #000; padding: 50px 0; overflow: hidden; position: relative; margin-top: 40px;
+        }
+        .rider {
+            width: 80px; position: absolute; bottom: 15px; left: -150px;
+            animation: ride 12s linear infinite; filter: invert(1);
+        }
+        @keyframes ride { 0% { left: -150px; } 100% { left: 110%; } }
+
+        footer { text-align: center; padding: 60px 20px; background: #050a0f; color: #555; }
+        .social-links { margin-bottom: 20px; }
+        .social-links i { font-size: 1.5rem; margin: 0 15px; color: #aaa; cursor: pointer; transition: 0.3s; }
+        .social-links i:hover { color: var(--primary); }
+
+        @media (max-width: 768px) { .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="font-weight: 800; font-size: 1.5rem; color: var(--primary); letter-spacing: 1px;">FASTFOOD EXPRESS</div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div style="font-size: 1.2rem; cursor: pointer; color: var(--accent);"><i class="fas fa-shopping-cart"></i></div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Freshly Made. <br> Delivered Fast.</h1>
+            <p>Try our signature burgers and hand-tossed pizzas. Hot delivery guaranteed within 30 minutes or it's on us!</p>
+            <a href="#menu" class="btn btn-primary">Order Online</a>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-grid">
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" alt="Burger" class="food-img">
+            <div class="food-info">
+                <span class="price">$8.99</span>
+                <h3>Cheese Blast Burger</h3>
+                <p>Triple cheese layers with a flame-grilled beef patty.</p>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=600&q=80" alt="Pizza" class="food-img">
+            <div class="food-info">
+                <span class="price">$14.00</span>
+                <h3>Pepperoni Feast</h3>
+                <p>Authentic Italian pepperoni with herbs and olives.</p>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=600&q=80" alt="Wings" class="food-img">
+            <div class="food-info">
+                <span class="price">$10.50</span>
+                <h3>Spicy Buffalo Wings</h3>
+                <p>Crispy wings tossed in our signature hot sauce.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="collage-section">
+        <h2 style="margin-bottom: 20px; color: var(--accent);">Our Daily Specials</h2>
+        <div class="collage-container">
+            <img src="image_b1f80d.png" alt="Food Collage Specials">
+        </div>
+    </section>
+
+    <div class="delivery-bar">
+        <h2 style="text-align: center; font-size: 1.5rem; letter-spacing: 2px;">RUSH DELIVERY IN PROGRESS...</h2>
+        <img src="https://cdn-icons-png.flaticon.com/512/2972/2972185.png" alt="Rider" class="rider">
+    </div>
+
+    <footer id="contact">
+        <div class="social-links">
+            <i class="fab fa-facebook-f"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-tiktok"></i>
+            <i class="fab fa-whatsapp"></i>
+        </div>
+        <p>© 2026 FastFood Express. All Rights Reserved.</p>
+        <p style="margin-top: 5px; font-size: 0.7rem;">123 Flavor Street, Food City, Metropolis</p>
+    </footer>
+
+</body>
+</html>
